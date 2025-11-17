@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Shopping Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .product { margin-bottom: 15px; }
+    .product label { display: inline-block; width: 150px; }
+    .total { font-weight: bold; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Shopping Cart</h1>
+
+  <div class="product">
+    <label>Apple ($1.00):</label>
+    <input type="number" value="0" min="0" onchange="updateCart()" id="apple">
+  </div>
+
+  <div class="product">
+    <label>Banana ($0.50):</label>
+    <input type="number" value="0" min="0" onchange="updateCart()" id="banana">
+  </div>
+
+  <div class="product">
+    <label>Orange ($0.75):</label>
+    <input type="number" value="0" min="0" onchange="updateCart()" id="orange">
+  </div>
+
+  <div class="total">
+    Total: $<span id="total">0.00</span>
+  </div>
+
+  <script>
+    function updateCart() {
+      const appleQty = parseInt(document.getElementById('apple').value) || 0;
+      const bananaQty = parseInt(document.getElementById('banana').value) || 0;
+      const orangeQty = parseInt(document.getElementById('orange').value) || 0;
+
+      const total = (appleQty * 1.00) + (bananaQty * 0.50) + (orangeQty * 0.75);
+      document.getElementById('total').textContent = total.toFixed(2);
+    }
+  </script>
+</body>
+</html>
